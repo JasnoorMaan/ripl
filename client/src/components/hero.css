@@ -1,0 +1,99 @@
+.hero {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0c0c0c;
+}
+
+/* ---- Spline canvas fills the whole section ---- */
+.spline-hero {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spline-hero canvas {
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+}
+
+/* ============================================================
+   Text overlays
+   All positioning is done with absolute + clamp() so it scales
+   between mobile and desktop with zero media queries.
+   ============================================================ */
+
+/* Top-left headline */
+.hero__headline {
+  position: absolute;
+  top: clamp(6rem, 18vh, 10rem);
+  left: clamp(1.25rem, 5vw, 4rem);
+  max-width: clamp(14rem, 40vw, 28rem);
+  z-index: 10;
+}
+
+.hero__headline h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+/* Bottom-right descriptor */
+.hero__descriptor {
+  position: absolute;
+  bottom: clamp(2rem, 6vh, 4rem);
+  right: clamp(4rem, 12vw, 10rem); /* Moved further left */
+  max-width: clamp(14rem, 32vw, 22rem);
+  margin: 0;
+  z-index: 10;
+  color: #fff;
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  line-height: 1.6;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* CTA Button */
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+  padding: 0.8rem 1.8rem;
+  background: #ffffff;
+  color: #0c0c0c;
+  border: none;
+  border-radius: 9999px;
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  font-weight: 600;
+  text-transform: lowercase;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero__cta-arrow {
+  font-size: 1.1em;
+  line-height: 1;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero__cta:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.25);
+}
+
+.hero__cta:hover .hero__cta-arrow {
+  transform: translateX(4px);
+}
+
+.hero__cta:active {
+  transform: translateY(0);
+}

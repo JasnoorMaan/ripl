@@ -1,0 +1,2 @@
+iOS Automation + AI Money tracker, kinda psuedo manual money entry focusing on privacy by not prying on every txn in your bank account; like the tag line - we know only what you tell us.
+client + server hosted on device with wsl+nginx+cloudflare turned on all the time. one of the subdomain on: asymptotics.tech 
