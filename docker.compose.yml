@@ -1,0 +1,20 @@
+services:
+  server:
+    build: ./server
+    environment:
+      DATABASE_URL: "sqlite:////data/ripl.db" # 4 slashes = absolute path on the volume
+    volumes:
+      - ripl_data:/data # SQLite file persists here
+    # no published ports — reachable only as server:8000 on the internal network
+
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx.Dockerfile
+    ports:
+      - "127.0.0.1:8082:80" # host nginx reaches this; not on LAN
+    depends_on:
+      - server
+
+volumes:
+  ripl_data:

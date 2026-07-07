@@ -18,7 +18,10 @@ def create_transaction(
         amount=txn.amount,
         category=txn.category,
         description=txn.description,
-        user_id=current_user.id
+        user_id=current_user.id,
+        lat=txn.lat,
+        lng=txn.lng,
+        app=txn.app
     )
     session.add(db_txn)
     session.commit()

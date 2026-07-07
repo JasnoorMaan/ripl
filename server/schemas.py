@@ -5,6 +5,9 @@ class TransactionCreate(SQLModel):
     amount: float
     category: str
     description: Optional[str] = None
+    lat: Optional[float] = None         
+    lng: Optional[float] = None         
+    app: Optional[str] = None       
 
 class UserCreate(SQLModel):
     email: str

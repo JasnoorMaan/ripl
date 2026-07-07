@@ -1,0 +1,6 @@
+client/node_modules
+client/dist
+.git
+**/.env
+server/ripl.db
+server/__pycache__
