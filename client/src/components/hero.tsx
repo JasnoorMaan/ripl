@@ -33,9 +33,7 @@ const Hero = ({ user, onNavigate }: HeroProps) => {
 
             {/* Text overlay — bottom-right descriptor */}
             <p className="hero__descriptor sora-heading">
-                your own ai money tracker which gives you analysis of the
-                transactions you disclose with it. ps :D we advise you disclose
-                all for the full picture
+                your lil ai money tracker, knows literally nothing unless you tell it. we're not looking at your bank but pls disclose everything or the analysis is just vibes.
             </p>
         </section>
     );
