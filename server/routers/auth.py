@@ -12,7 +12,7 @@ def signup(user_in: UserCreate, session: Session = Depends(get_session)):
     existing = session.exec(select(User).where(User.email == user_in.email)).first()
     if existing:
         raise HTTPException(status_code=400, detail="Email already registered")
-    
+
     user = User(
         email=user_in.email,
         hashed_password=hash_password(user_in.password),
@@ -26,7 +26,7 @@ def signup(user_in: UserCreate, session: Session = Depends(get_session)):
 @router.post("/login", response_model=SignupResponse)
 def login(user_in: UserCreate, session: Session = Depends(get_session)):
     user = session.exec(select(User).where(User.email == user_in.email)).first()
-    if not user:
+    if not user or not user.hashed_password:          # ← guard: Google users have no password
         raise HTTPException(status_code=401, detail="Invalid credentials")
     if not verify_password(user_in.password, user.hashed_password):
         raise HTTPException(status_code=401, detail="Invalid credentials")

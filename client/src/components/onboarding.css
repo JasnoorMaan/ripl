@@ -1,0 +1,433 @@
+/* ============================================================
+   Onboarding — Full-screen overlay over Spline Hero
+   
+   Architecture:
+   - .onboarding-page: fixed full-screen shell, no background
+   - .onboarding-page > scroll container fills it
+   - .onboarding-card: the actual glassmorphic content card
+     backdrop-filter works here because the card itself is 
+     a bounded, non-overflowing element painted on top of the
+     Spline canvas — the blur shows what's behind the card bounds
+   ============================================================ */
+
+.onboarding-page {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 100;
+    /* Subtle vignette to darken edges, keep center transparent so Spline shows */
+    background: radial-gradient(
+        ellipse 70% 70% at 50% 50%,
+        rgba(12, 12, 12, 0.55) 0%,
+        rgba(12, 12, 12, 0.82) 70%,
+        rgba(12, 12, 12, 0.97) 100%
+    );
+}
+
+/* ============================================================
+   Header Layout
+   ============================================================ */
+.onboarding-header {
+    width: 100%;
+    max-width: 1200px;
+    height: 90px;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.onboarding-header__logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: #fff;
+}
+
+.onboarding-header__logo .logo-dot {
+    background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.onboarding-header__user {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    text-transform: lowercase;
+}
+
+/* ============================================================
+   Main Container & Stepper
+   ============================================================ */
+.onboarding-container {
+    width: 100%;
+    max-width: 560px;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: clamp(2rem, 5vh, 3.5rem);
+    padding-bottom: 4rem;
+}
+
+.stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.step-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step-dot--active {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #0c0c0c;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+}
+
+.step-line {
+    width: 60px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    transition: background 0.5s ease;
+}
+
+.step-line--active {
+    background: linear-gradient(90deg, #a78bfa 0%, #ec4899 100%);
+}
+
+/* ============================================================
+   Glassmorphic Content Card
+   
+   This is where the glass effect actually lives. The card is a 
+   bounded rectangle painted on top of the Spline canvas.
+   backdrop-filter blurs what's in the Spline scene behind the 
+   card's own bounding box — visible as a frosted glass panel.
+   The inset highlight on top + light border create the glass rim.
+   ============================================================ */
+.onboarding-card {
+    width: 100%;
+    /* True glassmorphism: semi-transparent white tint + blur */
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(32px) saturate(160%);
+    -webkit-backdrop-filter: blur(32px) saturate(160%);
+    /* Subtle border = the "glass edge" catching light */
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 28px;
+    /* Radial gradient overlay inside the card for depth — dark center reads well */
+    background-image:
+        radial-gradient(
+            ellipse 90% 80% at 50% 30%,
+            rgba(12, 12, 12, 0.72) 0%,
+            rgba(12, 12, 12, 0.38) 60%,
+            rgba(255, 255, 255, 0.01) 100%
+        );
+    padding: 2.8rem 2.5rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    /* Glass rim: top highlight, bottom shadow */
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        inset 0 1px 0 rgba(255, 255, 255, 0.13),
+        0 32px 64px rgba(0, 0, 0, 0.55),
+        0 0 120px rgba(167, 139, 250, 0.06);
+}
+
+.onboarding-card__title {
+    font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.03em;
+}
+
+.onboarding-card__subtitle {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0 0 2rem 0;
+    max-width: 440px;
+}
+
+/* ============================================================
+   Token Bubble — single field bubble with copy icon
+   ============================================================ */
+.onboarding-card__token-bubble {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9999px; /* pill/bubble shape */
+    padding: 0.75rem 1.4rem;
+    margin-bottom: 2rem;
+    box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.04);
+}
+
+.token-text {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.82rem;
+    color: #ffffff;
+    user-select: all;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-right: 0.75rem;
+}
+
+.copy-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, transform 0.2s ease;
+    padding: 0.25rem;
+    flex-shrink: 0;
+}
+
+.copy-btn:hover {
+    color: #ffffff;
+    transform: scale(1.08);
+}
+
+.copy-btn:active {
+    transform: scale(0.95);
+}
+
+.copy-icon-check {
+    color: #10B981; /* Green success */
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* ============================================================
+   Buttons — matching hero CTA (white pill) + ghost variant
+   ============================================================ */
+.onboarding-card__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 2.2rem;
+    background: #ffffff;
+    color: #0c0c0c;
+    border: none;
+    border-radius: 9999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-transform: lowercase;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    min-width: 210px;
+}
+
+.onboarding-card__btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255, 255, 255, 0.22);
+}
+
+.onboarding-card__btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.onboarding-card__btn--secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    margin-top: 0.85rem;
+    box-shadow: none;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.onboarding-card__btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-disabled {
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: rgba(255, 255, 255, 0.25) !important;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* ============================================================
+   Payment App Row — pill buttons, no borders
+   ============================================================ */
+.apps-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.app-row-item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 0.55rem 1.1rem;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    outline: none;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.app-row-item__icon {
+    font-size: 0.75rem;
+    font-weight: 800;
+    width: 26px;
+    height: 26px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a78bfa;
+    transition: all 0.3s ease;
+    letter-spacing: -0.03em;
+}
+
+.app-row-item__name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-transform: lowercase;
+}
+
+.app-row-item__badge {
+    color: #ec4899;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-left: 0.1rem;
+}
+
+.app-row-item:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.app-row-item:hover .app-row-item__icon {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ec4899;
+}
+
+.app-row-item--downloaded {
+    color: #ec4899 !important;
+    background: rgba(236, 72, 153, 0.08) !important;
+    border-color: rgba(236, 72, 153, 0.2) !important;
+}
+
+.app-row-item--downloaded .app-row-item__icon {
+    background: rgba(236, 72, 153, 0.12) !important;
+    color: #ec4899 !important;
+}
+
+.app-row-item--soon {
+    opacity: 0.35;
+    cursor: not-allowed !important;
+}
+
+.app-row-item--soon:hover {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-color: rgba(255, 255, 255, 0.07) !important;
+    color: rgba(255, 255, 255, 0.55) !important;
+    transform: none !important;
+}
+
+.app-row-item--soon:hover .app-row-item__icon {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #a78bfa !important;
+}
+
+.app-row-item__soon {
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    margin-left: 0.2rem;
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+.fade-in {
+    animation: cardEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+    animation: elementFade 0.4s ease forwards;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes elementFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 600px) {
+    .onboarding-header { padding: 0 1rem; }
+    .onboarding-card { padding: 2rem 1.4rem 1.8rem; border-radius: 20px; }
+    .apps-row { gap: 0.4rem; }
+}

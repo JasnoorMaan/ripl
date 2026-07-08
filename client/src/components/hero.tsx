@@ -1,7 +1,20 @@
 import SplineHero from './spline/hero';
 import './hero.css';
 
-const Hero = () => {
+interface HeroProps {
+    user: any;
+    onNavigate: (path: string) => void;
+}
+
+const Hero = ({ user, onNavigate }: HeroProps) => {
+    const handleCtaClick = () => {
+        if (user) {
+            onNavigate('/dashboard');
+        } else {
+            window.location.href = '/auth/google/login';
+        }
+    };
+
     return (
         <section className="hero">
             {/* Spline 3D animation fills the background */}
@@ -12,7 +25,7 @@ const Hero = () => {
                 <h1 className="sora-heading">
                     we know only<br />what you tell us
                 </h1>
-                <button className="hero__cta sora-heading">
+                <button className="hero__cta sora-heading" onClick={handleCtaClick}>
                     get ios automation
                     <span className="hero__cta-arrow">→</span>
                 </button>

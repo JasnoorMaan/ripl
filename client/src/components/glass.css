@@ -1,0 +1,24 @@
+.glass {
+    position: relative;
+    background: rgba(255, 255, 255, 0.04) !important;
+    backdrop-filter: blur(32px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(160%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.11) !important;
+    border-radius: 28px !important;
+    background-image:
+        radial-gradient(
+            ellipse 90% 80% at 50% 30%,
+            rgba(12, 12, 12, 0.72) 0%,
+            rgba(12, 12, 12, 0.38) 60%,
+            rgba(255, 255, 255, 0.01) 100%
+        ) !important;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        inset 0 1px 0 rgba(255, 255, 255, 0.13),
+        0 32px 64px rgba(0, 0, 0, 0.55),
+        0 0 120px rgba(167, 139, 250, 0.06) !important;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.glass > * { position: relative; z-index: 2; }

@@ -13,6 +13,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  opacity: 0;
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spline-hero--loaded {
+  opacity: 1;
 }
 
 .spline-hero canvas {

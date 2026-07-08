@@ -1,6 +1,8 @@
 services:
   server:
     build: ./server
+    env_file:
+      - .env
     environment:
       DATABASE_URL: "sqlite:////data/ripl.db" # 4 slashes = absolute path on the volume
     volumes:

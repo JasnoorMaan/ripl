@@ -5,6 +5,7 @@ from database import get_session
 from models import User, Transaction
 from schemas import TransactionCreate
 from auth import get_current_user
+from auth import get_session_user
 
 router = APIRouter(prefix="/transactions", tags=["transactions"])
 
@@ -35,3 +36,31 @@ def list_transactions(
 ):
     txns = session.exec(select(Transaction).where(Transaction.user_id == current_user.id)).all()
     return txns
+
+@router.get("/feed", response_model=List[Transaction])
+def list_transactions_web(
+    session: Session = Depends(get_session),
+    current_user: User = Depends(get_session_user),   # cookie auth for dashboard
+):
+    return session.exec(
+        select(Transaction)
+        .where(Transaction.user_id == current_user.id)
+        .order_by(Transaction.created_at.desc())
+        .limit(50)
+    ).all()
+    
+@router.post("/me/onboarded")
+def complete_onboarding(current_user: User = Depends(get_session_user),
+                        session: Session = Depends(get_session)):
+    current_user.onboarded = True
+    session.add(current_user)
+    session.commit()
+    return {"onboarded": True}
+
+@router.get("/me")
+def read_me(current_user: User = Depends(get_session_user)):
+    return {
+        "email": current_user.email,
+        "token": current_user.token,
+        "onboarded": current_user.onboarded,
+    }

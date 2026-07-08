@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
 import './navbar.css';
 
-const Navbar = () => {
+interface NavbarProps {
+    user: any;
+    onNavigate: (path: string) => void;
+}
+
+const Navbar = ({ user, onNavigate }: NavbarProps) => {
     const [isScrolled, setIsScrolled] = useState(false);
 
     useEffect(() => {
@@ -11,11 +16,19 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    const handleLoginClick = () => {
+        if (user) {
+            onNavigate('/dashboard');
+        } else {
+            window.location.href = '/auth/google/login';
+        }
+    };
+
     return (
         <nav className={`navbar ${isScrolled ? 'navbar--scrolled' : ''}`}>
             <div className="navbar__container">
                 {/* Brand Logo */}
-                <div className="navbar__logo sora-heading">
+                <div className="navbar__logo sora-heading" onClick={() => onNavigate('/')}>
                     ripl<span className="logo-dot">.</span>
                 </div>
 
@@ -28,7 +41,9 @@ const Navbar = () => {
 
                 {/* Action Button */}
                 <div className="navbar__actions sora-heading">
-                    <button className="navbar__login-btn">login</button>
+                    <button className="navbar__login-btn" onClick={handleLoginClick}>
+                        {user ? 'dashboard' : 'login'}
+                    </button>
                 </div>
             </div>
         </nav>
