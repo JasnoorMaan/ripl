@@ -9,6 +9,7 @@ from auth import get_session_user
 
 router = APIRouter(prefix="/transactions", tags=["transactions"])
 
+@router.post("", response_model=Transaction, include_in_schema=False)
 @router.post("/", response_model=Transaction)
 def create_transaction(
     txn: TransactionCreate, 
