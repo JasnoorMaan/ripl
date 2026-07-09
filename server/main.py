@@ -1,9 +1,30 @@
 import os
-from fastapi import FastAPI
+import logging
+from fastapi import FastAPI, Request
 from contextlib import asynccontextmanager
+from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 from database import create_db_and_tables, migrate_db
-from routers import auth, transactions, google_auth, insights 
+from routers import auth, transactions, google_auth, insights
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("ripl")
+
+class RequestLoggerMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next):
+        body = await request.body()
+        if body:
+            try:
+                import json
+                parsed = json.loads(body)
+                logger.info(f"→ {request.method} {request.url.path} | body: {json.dumps(parsed)}")
+            except Exception:
+                logger.info(f"→ {request.method} {request.url.path} | body (raw): {body[:500]}")
+        else:
+            logger.info(f"→ {request.method} {request.url.path} | (no body)")
+        response = await call_next(request)
+        logger.info(f"← {request.method} {request.url.path} | status: {response.status_code}")
+        return response
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -12,6 +33,8 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(lifespan=lifespan)
+
+app.add_middleware(RequestLoggerMiddleware)
 
 app.add_middleware(                                    
     SessionMiddleware,
