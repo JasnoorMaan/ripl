@@ -30,8 +30,8 @@ def create_transaction(
     session.refresh(db_txn)
     return db_txn
 
-@router.post("", response_model=Transaction, include_in_schema=False)
-@router.post("/", response_model=Transaction) 
+@router.get("", response_model=List[Transaction], include_in_schema=False)
+@router.get("/", response_model=List[Transaction])
 def list_transactions(
     session: Session = Depends(get_session), 
     current_user: User = Depends(get_current_user)
