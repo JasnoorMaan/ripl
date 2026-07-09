@@ -559,32 +559,86 @@
 }
 
 /* ============================================================
-   Responsive
+   Responsive — mobile first adjustments
    ============================================================ */
-@media (max-width: 1000px) {
+@media (max-width: 768px) {
+    /* Let the page scroll naturally — kill the locked-viewport layout */
     .dashboard-page {
         height: auto;
-        overflow: auto;
-    }
-
-    .dashboard-top-row,
-    .dashboard-bottom-row {
-        grid-template-columns: 1fr;
-    }
-
-    .dashboard-bottom-row {
-        flex: none;
-    }
-
-    .dashboard-card {
-        min-height: 400px;
+        min-height: 100dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
     }
 
     .dashboard-main {
-        padding: 0 4% 2rem;
+        flex: none;
+        padding: 0 1rem 2rem;
+        gap: 1rem;
     }
 
     .dashboard-header {
-        padding: 0 4%;
+        padding: 0 1rem;
+        height: 60px;
+    }
+
+    .dashboard-header__user {
+        /* hide email on very small screens to prevent overflow */
+        max-width: 140px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Stack the two top-row columns */
+    .dashboard-top-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    /* Map: give it a fixed height on mobile */
+    .dashboard-map-panel,
+    .dashboard-map-panel > * {
+        height: 220px;
+    }
+
+    /* Stack the bottom-row columns */
+    .dashboard-bottom-row {
+        grid-template-columns: 1fr;
+        flex: none;
+        gap: 1rem;
+    }
+
+    /* Cards: natural height, no internal scroll — let page scroll instead */
+    .dashboard-card {
+        min-height: auto;
+        padding: 1.25rem 1rem;
+    }
+
+    .transactions-scroll {
+        flex: none;
+        overflow-y: visible;
+        max-height: none;
+    }
+
+    .insights-scroll {
+        flex: none;
+        overflow-y: visible;
+    }
+
+    /* Hide description column on mobile — too cramped */
+    .transactions-table th:nth-child(4),
+    .transactions-table td:nth-child(4) {
+        display: none;
+    }
+
+    /* Tighten table cells */
+    .transactions-table th,
+    .transactions-table td {
+        padding: 0.7rem 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .transactions-table {
+        font-size: 0.82rem;
     }
 }
