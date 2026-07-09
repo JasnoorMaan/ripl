@@ -7,7 +7,7 @@ interface OnboardingProps {
     onComplete: () => void;
 }
 
-const SHORTCUT_URL = 'https://www.icloud.com/shortcuts/10df4b39bf044e3c991b8821ac9fdd68';
+const SHORTCUT_URL = 'https://www.icloud.com/shortcuts/79239c1bc00c4d1380e121880707951f';
 
 const Onboarding = ({ email, token, onComplete }: OnboardingProps) => {
     const [step, setStep] = useState(1);
