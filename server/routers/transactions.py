@@ -29,7 +29,8 @@ def create_transaction(
     session.refresh(db_txn)
     return db_txn
 
-@router.get("/", response_model=List[Transaction])
+@router.post("", response_model=Transaction, include_in_schema=False)
+@router.post("/", response_model=Transaction) 
 def list_transactions(
     session: Session = Depends(get_session), 
     current_user: User = Depends(get_current_user)
@@ -48,7 +49,7 @@ def list_transactions_web(
         .order_by(Transaction.created_at.desc())
         .limit(50)
     ).all()
-    
+
 @router.post("/me/onboarded")
 def complete_onboarding(current_user: User = Depends(get_session_user),
                         session: Session = Depends(get_session)):
