@@ -149,6 +149,7 @@ function App() {
       pageContent = (
         <Dashboard 
           email={user.email} 
+          token={user.token}
           onLogout={handleLogout} 
         />
       );

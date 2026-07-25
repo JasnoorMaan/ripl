@@ -1,36 +1,23 @@
 :root {
-  /* ── Liquid glass tokens ── */
-
-  /* the pane fill — very low opacity so the background shows through */
   --glass-bg: rgba(255, 255, 255, 0.045);
   --glass-bg-hover: rgba(255, 255, 255, 0.065);
-
-  /* the blur + saturation that makes it read as frosted glass */
   --glass-blur: 24px;
   --glass-saturate: 180%;
-
-  /* borders: a hairline, plus a brighter top edge to fake the light-catching rim */
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-border-top: rgba(255, 255, 255, 0.18);
-
-  /* the layered shadow: depth below + inset top highlight (the "wet" edge) */
   --glass-shadow:
     0 8px 32px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     inset 0 0 0 1px rgba(255, 255, 255, 0.02);
-
   --glass-radius: 22px;
-
-  /* your existing brand accents, kept for spines/badges */
   --accent-purple: #a78bfa;
   --accent-pink: #ec4899;
   --accent-grad: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+  --spring: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-
-
 /* ============================================================
-   Dashboard Page Shell
+   Page Shell
    ============================================================ */
 .dashboard-page {
     position: relative;
@@ -42,7 +29,6 @@
     flex-direction: column;
     align-items: center;
     overflow: hidden;
-    /* no page scroll — internal panels scroll */
 }
 
 .dashboard-page__background-glow {
@@ -83,7 +69,7 @@
 }
 
 .dashboard-header__logo .logo-dot {
-    background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+    background: var(--accent-grad);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -111,7 +97,7 @@
     font-weight: 500;
     cursor: pointer;
     text-transform: lowercase;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s var(--spring);
 }
 
 .dashboard-header__logout-btn:hover {
@@ -122,7 +108,7 @@
 }
 
 /* ============================================================
-   Main — fills all remaining height, no page scroll
+   Main
    ============================================================ */
 .dashboard-main {
     width: 100%;
@@ -138,48 +124,19 @@
 }
 
 /* ============================================================
-   ROW 1 — Hero text (left) + Map (right), fixed height
+   ROW 1 — Hero + Map
    ============================================================ */
 .dashboard-top-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
     flex-shrink: 0;
-    /* this row doesn't grow/shrink */
 }
 
 .dashboard-hero {
     display: flex;
     flex-direction: column;
     justify-content: center;
-}
-
-.dashboard-hero__status {
-    margin-bottom: 0.8rem;
-}
-
-.status-indicator {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: rgba(16, 185, 129, 0.08);
-    border: 1px solid rgba(16, 185, 129, 0.2);
-    padding: 0.35rem 0.9rem;
-    border-radius: 999px;
-    color: #10b981;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.status-indicator__dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: #10b981;
-    box-shadow: 0 0 10px #10b981;
-    animation: statusPulse 2s infinite ease-in-out;
 }
 
 .dashboard-hero__title {
@@ -197,18 +154,11 @@
     margin: 0;
 }
 
-/* Map panel fills the right half of top row */
-.dashboard-map-panel {
-    min-height: 0;
-    height: 100%;
-}
-
-.dashboard-map-panel>* {
-    height: 100%;
-}
+.dashboard-map-panel { min-height: 0; height: 100%; }
+.dashboard-map-panel > * { height: 100%; }
 
 /* ============================================================
-   ROW 2 — Transactions + AI side-by-side, flex-grow fills rest
+   ROW 2 — Transactions + Insights
    ============================================================ */
 .dashboard-bottom-row {
     display: grid;
@@ -216,7 +166,6 @@
     gap: 1.5rem;
     flex: 1 1 0;
     min-height: 0;
-    /* critical */
 }
 
 /* ============================================================
@@ -248,11 +197,54 @@
 }
 
 /* ============================================================
-   Feed Card — transaction table with internal scroll
+   Shared Pill Group — used by period pills AND insight tabs
    ============================================================ */
-.feed-card {
-    /* inherits flex-column from .dashboard-card */
+.pill-group {
+    display: flex;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 999px;
+    padding: 3px;
 }
+
+.pill {
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: lowercase;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.3s var(--spring);
+}
+
+.pill:hover {
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.pill--active {
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(167, 139, 250, 0.15);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+/* ============================================================
+   Feed Card
+   ============================================================ */
+.feed-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    margin-bottom: 1rem;
+}
+
+.feed-card__header .dashboard-card__title { margin-bottom: 0; }
 
 .transactions-scroll {
     flex: 1 1 0;
@@ -262,18 +254,9 @@
     scrollbar-color: rgba(167, 139, 250, 0.3) transparent;
 }
 
-.transactions-scroll::-webkit-scrollbar {
-    width: 5px;
-}
-
-.transactions-scroll::-webkit-scrollbar-thumb {
-    background: rgba(167, 139, 250, 0.3);
-    border-radius: 99px;
-}
-
-.transactions-scroll::-webkit-scrollbar-track {
-    background: transparent;
-}
+.transactions-scroll::-webkit-scrollbar { width: 5px; }
+.transactions-scroll::-webkit-scrollbar-thumb { background: rgba(167, 139, 250, 0.3); border-radius: 99px; }
+.transactions-scroll::-webkit-scrollbar-track { background: transparent; }
 
 .feed-loading,
 .feed-empty {
@@ -295,19 +278,8 @@
     animation: hoverMove 3s ease-in-out infinite;
 }
 
-.feed-empty h3 {
-    font-size: 1.1rem;
-    color: #ffffff;
-    margin: 0;
-}
-
-.feed-empty p {
-    font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.45);
-    max-width: 340px;
-    margin: 0;
-    line-height: 1.5;
-}
+.feed-empty h3 { font-size: 1.1rem; color: #ffffff; margin: 0; }
+.feed-empty p { font-size: 0.85rem; color: rgba(255, 255, 255, 0.45); max-width: 340px; margin: 0; line-height: 1.5; }
 
 /* Transactions Table */
 .transactions-table {
@@ -337,23 +309,11 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.03);
 }
 
-.transaction-row {
-    transition: background-color 0.15s ease;
-}
+.transaction-row { transition: background-color 0.15s ease; }
+.transaction-row:hover { background-color: rgba(255, 255, 255, 0.015); }
 
-.transaction-row:hover {
-    background-color: rgba(255, 255, 255, 0.015);
-}
-
-.amount-col {
-    font-family: monospace;
-    font-weight: 600;
-    color: #ffffff !important;
-}
-
-.text-right {
-    text-align: right;
-}
+.amount-col { font-family: monospace; font-weight: 600; color: #ffffff !important; }
+.text-right { text-align: right; }
 
 /* Source Badges */
 .source-badge {
@@ -364,66 +324,91 @@
     text-transform: lowercase;
 }
 
-.badge-gpay {
-    background: rgba(66, 133, 244, 0.12);
-    color: #8ab4f8;
-    border: 1px solid rgba(66, 133, 244, 0.25);
+.badge-gpay    { background: rgba(66, 133, 244, 0.12); color: #8ab4f8; border: 1px solid rgba(66, 133, 244, 0.25); }
+.badge-phonepe { background: rgba(93, 63, 211, 0.15);  color: #a78bfa; border: 1px solid rgba(93, 63, 211, 0.3); }
+.badge-paytm   { background: rgba(0, 186, 241, 0.12);  color: #38bdf8; border: 1px solid rgba(0, 186, 241, 0.25); }
+.badge-bhim    { background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.25); }
+.badge-cred    { background: rgba(236, 72, 153, 0.12); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.25); }
+.badge-generic { background: rgba(255, 255, 255, 0.03); color: rgba(255, 255, 255, 0.5); border: 1px solid rgba(255, 255, 255, 0.06); }
+
+/* ============================================================
+   Category Summary
+   ============================================================ */
+.category-summary {
+    flex-shrink: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 1rem;
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
 }
 
-.badge-phonepe {
-    background: rgba(93, 63, 211, 0.15);
-    color: #a78bfa;
-    border: 1px solid rgba(93, 63, 211, 0.3);
-}
+.category-summary__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
-.badge-paytm {
-    background: rgba(0, 186, 241, 0.12);
-    color: #38bdf8;
-    border: 1px solid rgba(0, 186, 241, 0.25);
-}
-
-.badge-bhim {
-    background: rgba(16, 185, 129, 0.12);
-    color: #34d399;
-    border: 1px solid rgba(16, 185, 129, 0.25);
-}
-
-.badge-cred {
-    background: rgba(236, 72, 153, 0.12);
-    color: #f472b6;
-    border: 1px solid rgba(236, 72, 153, 0.25);
-}
-
-.badge-generic {
+.category-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
     background: rgba(255, 255, 255, 0.03);
-    color: rgba(255, 255, 255, 0.5);
     border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: all 0.25s ease;
+}
+
+.category-chip:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.1); }
+
+.category-chip__name {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: lowercase;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.02em;
+}
+
+.category-chip__amount {
+    font-family: monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.category-summary__total {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.category-summary__total-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.category-summary__total-amount {
+    font-size: 1.05rem;
+    font-weight: 700;
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 /* ============================================================
-   AI Insights Panel — internal scroll
+   Insights Panel
    ============================================================ */
-.insights-panel {
-    /* inherits flex-column from .dashboard-card */
-}
-
 .insights-column__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 0.75rem;
     flex-shrink: 0;
-}
-
-.insights-badge {
-    font-size: 0.65rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
-    color: #0c0c0c;
 }
 
 .insights-scroll {
@@ -438,53 +423,73 @@
     padding-right: 2px;
 }
 
-.insights-scroll::-webkit-scrollbar {
-    width: 5px;
-}
+.insights-scroll::-webkit-scrollbar { width: 5px; }
+.insights-scroll::-webkit-scrollbar-thumb { background: rgba(167, 139, 250, 0.3); border-radius: 99px; }
+.insights-scroll::-webkit-scrollbar-track { background: transparent; }
 
-.insights-scroll::-webkit-scrollbar-thumb {
-    background: rgba(167, 139, 250, 0.3);
-    border-radius: 99px;
-}
-
-.insights-scroll::-webkit-scrollbar-track {
-    background: transparent;
-}
-
+/* Insight Cards */
 .insight-card {
-  position: relative;
-  background: rgba(255,255,255,0.03);
-  backdrop-filter: blur(12px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 16px;
-  padding: 1.3rem 1.4rem;
-  margin-bottom: 1rem;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
-  overflow: hidden;
-  flex-shrink: 0;
+    position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 1.3rem 1.4rem;
+    margin-bottom: 1rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    flex-shrink: 0;
 }
-/* type accent as a soft corner glow, not a hard spine */
+
 .insight-card::after {
-  content: "";
-  position: absolute;
-  top: -40px; right: -40px;
-  width: 120px; height: 120px;
-  border-radius: 50%;
-  filter: blur(40px);
-  opacity: 0.35;
-  pointer-events: none;
+    content: "";
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.35;
+    pointer-events: none;
 }
 .insight-card--summary::after { background: var(--accent-purple); }
 .insight-card--anomaly::after { background: var(--accent-pink); }
 .insight-card--trend::after   { background: #34d399; }
 
-.insight-card__kind {
-  font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em;
-  color: rgba(255,255,255,0.4); margin-bottom: 0.5rem;
+.insight-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
 }
+
+.insight-card__kind {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.insight-card__date {
+    font-size: 0.62rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.28);
+    letter-spacing: 0.02em;
+}
+
 .insight-card__title { font-size: 1rem; font-weight: 700; color: #fff; margin: 0 0 0.4rem; }
-.insight-card__body  { font-size: 0.9rem; line-height: 1.55; color: rgba(255,255,255,0.72); margin: 0; }
+.insight-card__body  { font-size: 0.9rem; line-height: 1.55; color: rgba(255, 255, 255, 0.72); margin: 0; }
+
+.insight-card__range {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 0.62rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.22);
+    letter-spacing: 0.02em;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
 
 .insight-card--loading,
 .insight-card--empty {
@@ -501,7 +506,107 @@
     padding: 2rem 0;
 }
 
-/* Spinner */
+/* ============================================================
+   Setup Tools
+   ============================================================ */
+.setup-tools { flex-shrink: 0; }
+
+.setup-tools__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: lowercase;
+    cursor: pointer;
+    transition: all 0.35s var(--spring);
+}
+
+.setup-tools__toggle:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.85);
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.setup-tools__chevron { transition: transform 0.35s var(--spring); display: inline-flex; }
+.setup-tools__chevron--open { transform: rotate(180deg); }
+
+.setup-tools__drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s var(--spring);
+}
+.setup-tools__drawer--open { grid-template-rows: 1fr; }
+
+.setup-tools__content {
+    overflow: hidden;
+    display: flex;
+    gap: 1.5rem;
+    align-items: stretch;
+    padding-top: 0;
+    transition: padding 0.35s ease;
+}
+.setup-tools__drawer--open .setup-tools__content { padding-top: 1rem; }
+
+.setup-tools__divider {
+    width: 1px;
+    background: rgba(255, 255, 255, 0.06);
+    flex-shrink: 0;
+}
+
+.setup-tool-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    flex: 1;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 1.2rem 1.4rem;
+    transition: background 0.3s ease;
+}
+.setup-tool-item:hover { background: rgba(255, 255, 255, 0.035); }
+
+.setup-tool-item__info { flex: 1; min-width: 0; }
+.setup-tool-item__info h3 { font-size: 0.85rem; font-weight: 700; color: #ffffff; margin: 0 0 0.3rem; text-transform: lowercase; }
+.setup-tool-item__info p  { font-size: 0.78rem; line-height: 1.55; color: rgba(255, 255, 255, 0.4); margin: 0; }
+.setup-tool-item__info strong { color: rgba(255, 255, 255, 0.7); font-weight: 600; }
+
+.setup-tool-item__actions { display: flex; flex-direction: column; gap: 0.6rem; flex-shrink: 0; }
+
+.setup-tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: lowercase;
+    cursor: pointer;
+    transition: all 0.3s var(--spring);
+    background: #ffffff;
+    color: #0c0c0c;
+    border: none;
+    white-space: nowrap;
+}
+.setup-tool-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(255, 255, 255, 0.15); }
+
+.setup-tool-btn--ghost {
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.setup-tool-btn--ghost:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; border-color: rgba(255, 255, 255, 0.2); box-shadow: none; }
+
+/* ============================================================
+   Shared
+   ============================================================ */
 .spinner {
     width: 26px;
     height: 26px;
@@ -514,131 +619,43 @@
 /* ============================================================
    Keyframes
    ============================================================ */
-@keyframes statusPulse {
-
-    0%,
-    100% {
-        opacity: 1;
-        box-shadow: 0 0 10px #10b981;
-    }
-
-    50% {
-        opacity: 0.4;
-        box-shadow: 0 0 2px #10b981;
-    }
-}
-
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
+@keyframes spin { to { transform: rotate(360deg); } }
 @keyframes hoverMove {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-4px);
-    }
-}
-
-@keyframes insightRise {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
 }
 
 /* ============================================================
-   Responsive — mobile first adjustments
+   Responsive
    ============================================================ */
 @media (max-width: 768px) {
-    /* Let the page scroll naturally — kill the locked-viewport layout */
-    .dashboard-page {
-        height: auto;
-        min-height: 100dvh;
-        overflow-y: auto;
-        overflow-x: hidden;
-    }
+    .dashboard-page { height: auto; min-height: 100dvh; overflow-y: auto; overflow-x: hidden; }
+    .dashboard-main { flex: none; padding: 0 1rem 2rem; gap: 1rem; }
+    .dashboard-header { padding: 0 1rem; height: 60px; }
+    .dashboard-header__user { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .dashboard-main {
-        flex: none;
-        padding: 0 1rem 2rem;
-        gap: 1rem;
-    }
+    .dashboard-top-row { grid-template-columns: 1fr; gap: 1rem; }
+    .dashboard-map-panel, .dashboard-map-panel > * { height: 220px; }
+    .dashboard-bottom-row { grid-template-columns: 1fr; flex: none; gap: 1rem; }
 
-    .dashboard-header {
-        padding: 0 1rem;
-        height: 60px;
-    }
+    .dashboard-card { min-height: auto; padding: 1.25rem 1rem; }
+    .transactions-scroll { flex: none; overflow-y: visible; max-height: none; }
+    .insights-scroll { flex: none; overflow-y: visible; }
 
-    .dashboard-header__user {
-        /* hide email on very small screens to prevent overflow */
-        max-width: 140px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
-    /* Stack the two top-row columns */
-    .dashboard-top-row {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-    /* Map: give it a fixed height on mobile */
-    .dashboard-map-panel,
-    .dashboard-map-panel > * {
-        height: 220px;
-    }
-
-    /* Stack the bottom-row columns */
-    .dashboard-bottom-row {
-        grid-template-columns: 1fr;
-        flex: none;
-        gap: 1rem;
-    }
-
-    /* Cards: natural height, no internal scroll — let page scroll instead */
-    .dashboard-card {
-        min-height: auto;
-        padding: 1.25rem 1rem;
-    }
-
-    .transactions-scroll {
-        flex: none;
-        overflow-y: visible;
-        max-height: none;
-    }
-
-    .insights-scroll {
-        flex: none;
-        overflow-y: visible;
-    }
-
-    /* Hide description column on mobile — too cramped */
     .transactions-table th:nth-child(4),
-    .transactions-table td:nth-child(4) {
-        display: none;
-    }
+    .transactions-table td:nth-child(4) { display: none; }
+    .transactions-table th, .transactions-table td { padding: 0.7rem 0.5rem; font-size: 0.8rem; }
+    .transactions-table { font-size: 0.82rem; }
 
-    /* Tighten table cells */
-    .transactions-table th,
-    .transactions-table td {
-        padding: 0.7rem 0.5rem;
-        font-size: 0.8rem;
-    }
+    .setup-tools__content { flex-direction: column; }
+    .setup-tools__divider { width: 100%; height: 1px; }
+    .setup-tool-item { flex-direction: column; gap: 0.75rem; }
+    .setup-tool-item__actions { flex-direction: row; width: 100%; }
+    .setup-tool-btn { flex: 1; justify-content: center; }
 
-    .transactions-table {
-        font-size: 0.82rem;
-    }
+    .feed-card__header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    .category-chip { padding: 0.25rem 0.6rem; }
+    .category-chip__name { font-size: 0.62rem; }
+    .category-chip__amount { font-size: 0.65rem; }
+    .insights-column__header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
 }
