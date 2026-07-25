@@ -133,58 +133,60 @@ const Dashboard = ({ email, token, onLogout }: DashboardProps) => {
                     ripl<span className="logo-dot">.</span>
                 </div>
                 <div className="dashboard-header__actions">
+                    <button
+                        className={`dashboard-header__setup-btn sora-heading ${setupOpen ? 'dashboard-header__setup-btn--active' : ''}`}
+                        onClick={() => setSetupOpen(!setupOpen)}
+                        aria-expanded={setupOpen}
+                    >
+                        <Icon d={icons.gear} size={14} />
+                        <span>setup tools</span>
+                        <span className={`setup-btn__chevron ${setupOpen ? 'setup-btn__chevron--open' : ''}`}>
+                            <Icon d={icons.chevron} size={13} strokeWidth={2.5} />
+                        </span>
+                    </button>
                     <span className="dashboard-header__user sora-heading">{email}</span>
                     <button className="dashboard-header__logout-btn sora-heading" onClick={onLogout}>logout</button>
                 </div>
             </header>
 
-            <main className="dashboard-main">
-
-                {/* ── Setup Tools ── */}
-                <div className="setup-tools">
-                    <button className="setup-tools__toggle sora-heading"
-                        onClick={() => setSetupOpen(!setupOpen)} aria-expanded={setupOpen}>
-                        <Icon d={icons.gear} />
-                        setup tools
-                        <span className={`setup-tools__chevron ${setupOpen ? 'setup-tools__chevron--open' : ''}`}>
-                            <Icon d={icons.chevron} size={14} strokeWidth={2.5} />
-                        </span>
-                    </button>
-
-                    <div className={`setup-tools__drawer ${setupOpen ? 'setup-tools__drawer--open' : ''}`}>
-                        <div className="setup-tools__content">
-                            <div className="setup-tool-item">
-                                <div className="setup-tool-item__info">
-                                    <h3 className="sora-heading">1. access key</h3>
-                                    <p>Download <strong>ripl-token.txt</strong> to your iPhone. When prompted by the shortcut, select this file from your Downloads to authenticate.</p>
-                                </div>
-                                <div className="setup-tool-item__actions">
-                                    <button className="setup-tool-btn sora-heading" onClick={handleDownloadToken}>
-                                        download token
-                                    </button>
-                                    <button className="setup-tool-btn setup-tool-btn--ghost sora-heading" onClick={handleCopyToken}>
-                                        {tokenCopied ? 'copied ✓' : 'copy token'}
-                                    </button>
-                                </div>
+            {/* Inline expandable drawer triggered by navbar button */}
+            <div className={`setup-drawer ${setupOpen ? 'setup-drawer--open' : ''}`}>
+                <div className="setup-drawer__inner">
+                    <div className="setup-tools__content">
+                        <div className="setup-tool-item">
+                            <div className="setup-tool-item__info">
+                                <h3 className="sora-heading">1. access key</h3>
+                                <p>Download <strong>ripl-token.txt</strong> to your iPhone. When prompted by the shortcut, select this file from your Downloads to authenticate.</p>
                             </div>
+                            <div className="setup-tool-item__actions">
+                                <button className="setup-tool-btn sora-heading" onClick={handleDownloadToken}>
+                                    download token
+                                </button>
+                                <button className="setup-tool-btn setup-tool-btn--ghost sora-heading" onClick={handleCopyToken}>
+                                    {tokenCopied ? 'copied ✓' : 'copy token'}
+                                </button>
+                            </div>
+                        </div>
 
-                            <div className="setup-tools__divider" />
+                        <div className="setup-tools__divider" />
 
-                            <div className="setup-tool-item">
-                                <div className="setup-tool-item__info">
-                                    <h3 className="sora-heading">2. ios shortcut</h3>
-                                    <p>Install the shortcut, then go to <strong>Settings → Shortcuts → Automations</strong> and create a new automation triggered by payment app notifications. Set it to run this shortcut.</p>
-                                </div>
-                                <div className="setup-tool-item__actions">
-                                    <button className="setup-tool-btn sora-heading"
-                                        onClick={() => window.open(SHORTCUT_URL, '_blank')}>
-                                        install shortcut
-                                    </button>
-                                </div>
+                        <div className="setup-tool-item">
+                            <div className="setup-tool-item__info">
+                                <h3 className="sora-heading">2. ios shortcut</h3>
+                                <p>Install the shortcut, then go to <strong>Settings → Shortcuts → Automations</strong> and create a new automation triggered by payment app notifications. Set it to run this shortcut.</p>
+                            </div>
+                            <div className="setup-tool-item__actions">
+                                <button className="setup-tool-btn sora-heading"
+                                    onClick={() => window.open(SHORTCUT_URL, '_blank')}>
+                                    install shortcut
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <main className="dashboard-main">
 
                 {/* ── ROW 1: hero + map ── */}
                 <div className="dashboard-top-row">
